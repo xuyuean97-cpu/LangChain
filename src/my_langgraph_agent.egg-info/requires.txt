@@ -1,0 +1,10 @@
+langchain>=0.3.0
+langchain-community>=0.3.0
+langchain-openai>=0.2.0
+langgraph>=0.2.53
+python-dotenv>=1.0.0
+
+[dev]
+pytest
+black
+langgraph-cli[inmem]

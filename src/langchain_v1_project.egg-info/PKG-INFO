@@ -1,0 +1,19 @@
+Metadata-Version: 2.4
+Name: langchain-v1-project
+Version: 0.1.0
+Summary: LangGraph Agent Project
+Author-email: Your Name <your.email@example.com>
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: langchain>=0.3.0
+Requires-Dist: langchain-community>=0.3.0
+Requires-Dist: langchain-openai>=0.2.0
+Requires-Dist: langgraph>=0.2.60
+Requires-Dist: langgraph-checkpoint>=2.0.0
+Requires-Dist: langgraph-prebuilt>=1.0.0
+Requires-Dist: python-dotenv>=1.0.0
+Requires-Dist: pydantic>=2.9.0
+Provides-Extra: dev
+Requires-Dist: langgraph-cli[inmem]>=0.1.55; extra == "dev"
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: ruff; extra == "dev"

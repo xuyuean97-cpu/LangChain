@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "langchain-v1-project"
+version = "0.1.0"
+description = "LangGraph Agent Project"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    {name = "Your Name", email = "your.email@example.com"}
+]
+# 这里只定义依赖包名和最低版本，让 pip 自动去抓最新的兼容版
+dependencies = [
+    "langchain>=0.3.0",
+    "langchain-community>=0.3.0",
+    "langchain-openai>=0.2.0",
+    "langgraph>=0.2.60",      # 允许安装更新的版本
+    "langgraph-checkpoint>=2.0.0",
+    "langgraph-prebuilt>=1.0.0", # 显式添加 prebuilt 以防万一
+    "python-dotenv>=1.0.0",   # 用于加载 .env
+    "pydantic>=2.9.0"
+]
+
+[project.optional-dependencies]
+# 开发环境专用依赖
+dev = [
+    "langgraph-cli[inmem]>=0.1.55",
+    "pytest",
+    "ruff" # 现代化的代码检查工具，替代 flake8/black
+]
+
+# ---------------------------------------------------------
+# 关键配置：解决 ModuleNotFoundError: No module named 'env_utils'
+# ---------------------------------------------------------
+[tool.setuptools.packages.find]
+where = ["src"]  # 告诉 Python 你的代码都在 src 目录下
+include = ["*"]  # 自动包含 src 下的所有包（agent, env_utils 等）
